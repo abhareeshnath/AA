@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Practice Game</title>
+  <link rel="stylesheet" href="type.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Typing Practice Game</h1>
+    <p class="tag">Play and learn. Finish to see a detailed error report.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <label for="difficulty">Difficulty:</label>
+      <select id="difficulty" aria-label="Select difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <label for="language">Language:</label>
+      <select id="language" aria-label="Select language">
+        <option value="en" selected>English</option>
+        <option value="ml">Malayalam</option>
+        <option value="mixed">Mixed</option>
+      </select>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-sound" checked>
+        <span>Error sound</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-auto" checked>
+        <span>Auto new on finish</span>
+      </label>
+
+      <button id="btn-new" class="btn primary" aria-label="New quote">New</button>
+      <button id="btn-restart" class="btn" aria-label="Restart game">Restart</button>
+      <button id="btn-task" class="btn" aria-label="Task mode">Task</button>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><span id="time">0.0</span><small>s</small></div>
+      <div class="stat"><span id="wpm">0</span><small>WPM</small></div>
+      <div class="stat"><span id="accuracy">100</span><small>%</small></div>
+      <div class="stat"><span id="errors">0</span><small>errors</small></div>
+    </section>
+
+    <section class="board" aria-label="Typing board">
+      <div id="quote" class="quote" aria-label="Target text" tabindex="0"></div>
+      <textarea id="input" class="input" rows="4" placeholder="Start typing here..." aria-label="Your typing area"></textarea>
+    </section>
+
+    <section class="help">
+      <p>Start typing to begin the timer. Wrong letters turn red. Finish to see a detailed error report.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="dot ok"></span> Correct
+        <span class="dot danger"></span> Incorrect
+        <span class="dot active"></span> Active cursor
+      </div>
+    </section>
+  </main>
+
+  <dialog id="result-modal" class="modal">
+    <form method="dialog">
+      <h2>Result</h2>
+      <div class="result-grid">
+        <div><strong>Time:</strong> <span id="r-time">0.0s</span></div>
+        <div><strong>WPM:</strong> <span id="r-wpm">0</span></div>
+        <div><strong>Accuracy:</strong> <span id="r-acc">100%</span></div>
+        <div><strong>Total errors:</strong> <span id="r-err">0</span></div>
+      </div>
+      <div class="error-report">
+        <h3>Error details</h3>
+        <div id="error-table" class="error-table" aria-live="polite"></div>
+      </div>
+      <menu class="modal-actions">
+        <button value="close" class="btn">Close</button>
+        <button id="r-retry" class="btn primary" value="default">Retry</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="app-footer">
+    <small>Made for practice. English, Malayalam, and Mixed supported.</small>
+  </footer>
+
+  <script src="type.js"></script>
+</body>
+</html>
+
+
